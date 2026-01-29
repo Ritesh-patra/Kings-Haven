@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kingshaven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .animate-fadeInDown {
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-15px) translateX(-5px);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+
+            /* Reset point */
+        }
+
+        @keyframes scrollRight {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-scroll-left {
+            display: flex;
+            width: max-content;
+            /* Content ke hisab se width lega */
+            animation: scrollLeft 40s linear infinite;
+        }
+
+        .animate-scroll-right {
+            display: flex;
+            width: max-content;
+            animation: scrollRight 40s linear infinite;
+        }
+
+        /* Hover par thoda slow ya pause karne ke liye */
+        .animate-scroll-left:hover,
+        .animate-scroll-right:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .swiper-pagination-bullet {
+            background: #D4AF37 !important;
+        }
+
+        .reviewSwiper .swiper-slide {
+            height: initial !important;
+            /* Cards same height ke liye */
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Section Background Smoothness */
+        #famous {
+            background: linear-gradient(to bottom, #F5F5DC, #F5F5F0);
+        }
+    </style>
+</head>
+
+<body class="relative overflow-x-hidden max-height-screen">
+
+    <!-- ✅ FIXED NAV -->
+    <nav class="fixed top-0 left-0 w-full z-[999] bg-[#013220]/90 backdrop-blur-md border-b border-[#D4AF37]/20">
+        <div class="max-w-[1400px] mx-auto px-6 py-4 flex justify-between items-center">
+
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <img src="images/logo.png" class="h-10 scale-[1.5] w-50" alt="">
+                </span>
+            </div>
+
+            <ul
+                class="hidden lg:flex items-center gap-6 font-medium text-[10px] xl:text-xs uppercase tracking-[0.2em] text-[#F5F5DC]">
+                <li><a href="#home" class="hover:text-[#D4AF37] transition-colors">Home</a></li>
+                <li><a href="#about" class="hover:text-[#D4AF37] transition-colors">About</a></li>
+                <li><a href="#dish" class="hover:text-[#D4AF37] transition-colors">Special Dishes</a></li>
+                <li><a href="#famous" class="hover:text-[#D4AF37] transition-colors">Why Us</a></li>
+                <li><a href="#testimonials" class="hover:text-[#D4AF37] transition-colors">Reviews</a></li>
+                <li><a href="#offers" class="hover:text-[#D4AF37] transition-colors text-[#D4AF37]">Offers</a></li>
+                <li><a href="#booking"
+                        class="bg-[#D4AF37] text-[#013220] px-5 py-2 rounded-full font-bold hover:bg-[#F5F5DC] transition-all">Booking</a>
+                </li>
+            </ul>
+
+            <button id="menuToggle" class="lg:hidden text-[#D4AF37] text-2xl relative z-[100001]">
+                <i class="fas fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu"
+        class="fixed inset-0 z-[10000] translate-x-full transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] lg:hidden">
+
+        <div class="absolute inset-0 bg-[#01261a]"></div>
+        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_50%_-20%,#D4AF37_0%,transparent_60%)]">
+        </div>
+        <div
+            class="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/paper-fibers.png')]">
+        </div>
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-[#D4AF37]/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-[#D4AF37]/10 rounded-full blur-3xl"></div>
+
+        <div class="relative flex flex-col items-center justify-center h-full space-y-6 text-center z-10 px-10">
+
+            <div class="mb-4 animate-bounce">
+                <i class="fas fa-crown text-[#D4AF37] text-5xl drop-shadow-[0_0_15px_rgba(212,175,55,0.5)]"></i>
+            </div>
+
+            <a href="#home"
+                class="mobile-link group relative py-1 text-2xl font-serif text-[#F5F5DC] uppercase tracking-widest hover:text-[#D4AF37]">Home</a>
+            <a href="#about"
+                class="mobile-link group relative py-1 text-2xl font-serif text-[#F5F5DC] uppercase tracking-widest hover:text-[#D4AF37]">About</a>
+            <a href="#dish"
+                class="mobile-link group relative py-1 text-2xl font-serif text-[#F5F5DC] uppercase tracking-widest hover:text-[#D4AF37]">Dishes</a>
+            <a href="#famous"
+                class="mobile-link group relative py-1 text-2xl font-serif text-[#F5F5DC] uppercase tracking-widest hover:text-[#D4AF37]">Why
+                Us</a>
+            <a href="#testimonials"
+                class="mobile-link group relative py-1 text-2xl font-serif text-[#F5F5DC] uppercase tracking-widest hover:text-[#D4AF37]">Reviews</a>
+
+            <div class="pt-6">
+                <a href="#booking"
+                    class="mobile-link group relative inline-flex items-center justify-center px-12 py-4 overflow-hidden font-black tracking-[0.2em] text-[#013220] border-2 border-[#D4AF37] rounded-full bg-[#D4AF37]">
+                    <span class="font-serif text-lg">BOOK NOW</span>
+                </a>
+            </div>
+
+            <div class="flex gap-8 pt-8 text-[#D4AF37]/50">
+                <i class="fab fa-instagram text-xl"></i>
+                <i class="fab fa-facebook-f text-xl"></i>
+                <i class="fab fa-twitter text-xl"></i>
+            </div>
+        </div>
+
+        <div class="absolute top-10 left-10 w-20 h-20 border-l border-t border-[#D4AF37]/30"></div>
+        <div class="absolute bottom-10 right-10 w-20 h-20 border-r border-b border-[#D4AF37]/30"></div>
+    </div>
+
+    <!-- ✅ FIXED HERO -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#013220]/95 via-[#013220]/70 to-[#013220] z-10"></div>
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1600&h=900&fit=crop"
+                alt="Luxury Dining" class="w-full h-full object-cover transform scale-105 animate-[pulse_10s_infinite]">
+        </div>
+
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D4AF37]/10 rounded-full blur-[120px] z-10">
+        </div>
+
+        <div class="relative z-20 text-center px-6 max-w-5xl mx-auto">
+
+            <div class="animate-fadeInUp opacity-0" style="animation-fill-mode: forwards; animation-delay: 0.2s;">
+                <span
+                    class="inline-block px-6 py-2 mb-8 text-[10px] md:text-xs font-bold tracking-[0.5em] text-[#D4AF37] uppercase border border-[#D4AF37]/30 rounded-full bg-[#D4AF37]/5 backdrop-blur-sm">
+                    A Regal Dining Experience
+                </span>
+            </div>
+
+            <h1
+                class="font-serif text-6xl md:text-9xl font-black text-[#F5F5DC] mb-6 tracking-tighter animate-fadeInDown drop-shadow-2xl">
+                King's <span class="text-[#D4AF37] relative inline-block">
+                    Haven
+                    <svg class="absolute -bottom-2 left-0 w-full h-2 text-[#D4AF37]/40" viewBox="0 0 100 10"
+                        preserveAspectRatio="none">
+                        <path d="M0 5 Q 25 0 50 5 T 100 5" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </span>
+            </h1>
+
+            <div class="flex flex-wrap justify-center gap-3 md:gap-6 mb-10 animate-fadeIn opacity-0"
+                style="animation-fill-mode: forwards; animation-delay: 0.6s;">
+                <div class="group cursor-default">
+                    <span
+                        class="text-[#F5F5DC]/90 font-medium tracking-widest text-[10px] md:text-xs uppercase bg-white/5 px-4 py-2 rounded-lg border border-white/10 group-hover:border-[#D4AF37]/50 transition-all duration-300">Indian</span>
+                </div>
+                <div class="group cursor-default">
+                    <span
+                        class="text-[#F5F5DC]/90 font-medium tracking-widest text-[10px] md:text-xs uppercase bg-white/5 px-4 py-2 rounded-lg border border-white/10 group-hover:border-[#D4AF37]/50 transition-all duration-300">Tandoor</span>
+                </div>
+                <div class="group cursor-default">
+                    <span
+                        class="text-[#F5F5DC]/90 font-medium tracking-widest text-[10px] md:text-xs uppercase bg-white/5 px-4 py-2 rounded-lg border border-white/10 group-hover:border-[#D4AF37]/50 transition-all duration-300">Chinese</span>
+                </div>
+                <div class="group cursor-default">
+                    <span
+                        class="text-[#F5F5DC]/90 font-medium tracking-widest text-[10px] md:text-xs uppercase bg-white/5 px-4 py-2 rounded-lg border border-white/10 group-hover:border-[#D4AF37]/50 transition-all duration-300">Korean</span>
+                </div>
+                <div class="group cursor-default">
+                    <span
+                        class="text-[#F5F5DC]/90 font-medium tracking-widest text-[10px] md:text-xs uppercase bg-white/5 px-4 py-2 rounded-lg border border-white/10 group-hover:border-[#D4AF37]/50 transition-all duration-300">Continental</span>
+                </div>
+            </div>
+
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-[#F5F5DC]/70 leading-relaxed mb-12 font-light italic animate-fadeIn opacity-0"
+                style="animation-fill-mode: forwards; animation-delay: 0.8s;">
+                Experience the finest culinary artistry blending tradition with modern innovation. Our master chefs
+                craft unforgettable moments through exceptional cuisine.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fadeInUp opacity-0"
+                style="animation-fill-mode: forwards; animation-delay: 1s;">
+                <a href="#booking"
+                    class="group relative px-10 py-4 bg-[#D4AF37] text-[#013220] font-bold rounded-full overflow-hidden transition-all duration-300 hover:scale-105 shadow-lg shadow-[#D4AF37]/20">
+                    <span class="relative z-10 text-sm md:text-base font-black tracking-widest uppercase">Reserve Your
+                        Table</span>
+                </a>
+                <a href="#dishes"
+                    class="px-10 py-4 border-2 border-[#D4AF37] text-[#D4AF37] font-bold rounded-full hover:bg-[#D4AF37] hover:text-[#013220] transition-all duration-500 text-sm md:text-base tracking-widest uppercase backdrop-blur-sm">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+            <i class="fas fa-chevron-down text-[#D4AF37]/50 text-xl"></i>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#013220] to-transparent z-10"></div>
+    </section>
+
+    <!-- about section -->
+    <section id="about" class="relative py-24 bg-[#F5F5DC] overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#013220]/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                <div class="relative group">
+                    <div class="relative z-20 rounded-2xl overflow-hidden shadow-2xl border-2 border-[#D4AF37]/20">
+                        <img src="images/restro1.jpeg"
+                            alt="Kings Haven Ambience"
+                            class="w-full h-[500px] object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+
+                    <div class="absolute -top-6 -left-6 w-32 h-32 border-2 border-[#D4AF37]/30 rounded-2xl z-10"></div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-[#D4AF37] font-bold tracking-[0.3em] uppercase text-sm block">Welcome to Kings
+                            Haven Restaurant</span>
+                        <h2 class="font-serif text-4xl md:text-6xl font-black text-[#013220] leading-tight">
+                            Berhampur’s Finest <br>
+                            <span class="text-[#D4AF37] italic">Regal Destination.</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-6 text-[#013220]/80 leading-relaxed font-serif text-xl">
+                        <p>
+                            Situated at <span class="font-bold text-[#013220]">Tata Benz Square</span>, we take pride in
+                            curating a multi-cuisine menu that celebrates flavors from around the world.
+                        </p>
+                        <p class="text-base font-sans font-light">
+                            From rich Indian curries and aromatic Tandoor grills to bold Chinese stir-fries, elegant
+                            Continental classics, and modern Korean dishes, our kitchen delivers authenticity with
+                            perfection.
+                        </p>
+                        <p class="text-base font-sans font-light">
+                            At Kings Haven, every meal is crafted with premium ingredients, expert culinary techniques,
+                            and a passion for taste. Our sophisticated ambience and attentive service make us the ideal
+                            choice for families, corporate gatherings, and special occasions.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8 pt-6 border-t border-[#013220]/10">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-[#013220] rounded-full flex items-center justify-center text-[#D4AF37] shadow-lg">
+                                <i class="fas fa-utensils text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#013220] text-sm uppercase tracking-tighter">Global Flavors
+                                </h4>
+                                <p class="text-xs text-[#013220]/60">Authentic Recipes</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-[#D4AF37] rounded-full flex items-center justify-center text-[#013220] shadow-lg">
+                                <i class="fas fa-users text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#013220] text-sm uppercase tracking-tighter">Corporate Hub
+                                </h4>
+                                <p class="text-xs text-[#013220]/60">Ideal for Events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Dish -->
+    <section id="dish" class="py-10 bg-gray-200 overflow-hidden">
+
+        <div class="text-center mb-16">
+            <span class="text-[#D4AF37] font-bold tracking-[0.3em] uppercase text-xs">Visual Menu</span>
+            <h2 class="font-serif text-4xl md:text-6xl text-[#013220] font-black mt-2">Flavors in <span
+                    class="text-[#D4AF37]">Motion</span></h2>
+        </div>
+
+        <div class="flex mb-8 overflow-hidden">
+            <div class="animate-scroll-left gap-6 flex px-3">
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                        <span class="text-[#F5F5DC] font-serif text-2xl">Paneer Tikka</span>
+                    </div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://i.pinimg.com/736x/cc/8b/23/cc8b237c836005dea22dc4d70392f41c.jpg"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                        <span class="text-[#F5F5DC] font-serif text-2xl">Butter Chicken</span>
+                    </div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                        <span class="text-[#F5F5DC] font-serif text-2xl">Tandoori Platter</span>
+                    </div>
+                </div>
+
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Paneer Tikka</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://i.pinimg.com/736x/f3/06/d4/f306d499c42c651b0f51161d7bce704f.jpg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Butter Chicken</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Tandoori Platter</span></div>
+                </div>
+                  <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/chicken lolipop.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chicken Lollipop</span></div>
+                </div>
+                 <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/Chicken legpice.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chicken Leg Piece</span></div>
+                </div>
+                 <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/Egg masala.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Egg Masala</span></div>
+                </div>
+                 <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/Egg masala.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chicken Biriani</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex overflow-hidden">
+            <div class="animate-scroll-right gap-6 flex px-3">
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chinese Hakka</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://i.pinimg.com/736x/65/34/c9/6534c94a9b0ec42e73b01dcc5d82ea9a.jpg"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Korean Bibimbap</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Continental</span></div>
+                </div>
+
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chinese Hakka</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://i.pinimg.com/736x/65/34/c9/6534c94a9b0ec42e73b01dcc5d82ea9a.jpg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Korean Bibimbap</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Continental</span></div>
+                </div>
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/Chicken malai.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Chicken Malai</span></div>
+                </div>
+
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/fish fry.jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Prawn Fry</span></div>
+                </div>
+
+                <div
+                    class="w-[350px] flex-shrink-0 group relative overflow-hidden rounded-2xl aspect-video border border-[#D4AF37]/20">
+                    <img src="fooditems/Prawn .jpeg"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"><span
+                            class="text-[#F5F5DC] font-serif text-2xl">Fish Fry</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rooftop" class="relative min-h-screen flex items-center overflow-hidden bg-[#011a10]">
+
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=1600&q=80"
+                class="w-full h-full object-cover fixed opacity-40 scale-110" alt="Night City View">
+            <div
+                class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D4AF37]/10 rounded-full blur-[150px] animate-pulse">
+            </div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[150px]"></div>
+        </div>
+
+        <div
+            class="absolute top-20 right-20 w-32 h-32 bg-[#F5F5DC] rounded-full blur-[60px] opacity-20 hidden md:block animate-float">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+                <!-- LEFT CONTENT -->
+                <div class="space-y-10 order-2 lg:order-1">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 text-[#D4AF37]">
+                            <span class="h-[1px] w-12 bg-[#D4AF37]"></span>
+                            <span class="tracking-[0.4em] uppercase text-xs font-bold">Dine with the Stars</span>
+                        </div>
+                        <h2 class="font-serif text-5xl md:text-8xl font-black text-[#F5F5DC] leading-none">
+                            Sky <br> <span class="text-[#D4AF37]">Vibes.</span>
+                        </h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <p class="text-3xl md:text-4xl font-serif italic text-[#F5F5DC] leading-snug">
+                            "The vibrant city of Berhampur below, and a peaceful evening above—only at King’s Haven
+                            Rooftop."
+                        </p>
+                        <p class="text-[#F5F5DC]/70 text-lg md:text-xl font-light leading-relaxed max-w-xl">
+                            Here, moonlight becomes your table décor. From our elevated rooftop, the entire city looks
+                            like a glowing galaxy. Delicious food in one hand and the open sky in front—what could be
+                            more regal than this experience?
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-8 text-[#D4AF37]">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-moon"></i>
+                            <span class="text-xs uppercase tracking-widest font-bold">Starlight Table</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-city"></i>
+                            <span class="text-xs uppercase tracking-widest font-bold">360° City View</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-wind"></i>
+                            <span class="text-xs uppercase tracking-widest font-bold">Cool Night Breeze</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT IMAGE (SQUARE IMAGE + SQUARE ROTATING BORDER) -->
+                <div class="relative flex justify-center items-center">
+
+                    <!-- STATIC SQUARE IMAGE -->
+                    <div class="relative 
+        w-[250px] h-[250px]
+        sm:w-[350px] sm:h-[350px]
+        md:w-[420px] md:h-[420px]
+        lg:w-[480px] lg:h-[480px]
+        rounded-2xl overflow-hidden border-4 border-[#F5F5DC]/10
+        shadow-[0_0_50px_rgba(212,175,55,0.2)] group bg-black">
+
+                        <img src="images/rooftop3.jpeg"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            alt="Rooftop View">
+
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#011a10] via-transparent flex items-center justify-center p-12 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <p class="text-[#F5F5DC] font-serif text-2xl italic text-center">
+                                Capture the city lights while we serve your cravings.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+       <section id="famous" class="relative py-28 bg-[#EEF2F6] overflow-hidden">
+
+        <div class="absolute top-20 right-[-5%] w-72 h-72 bg-[#D4AF37]/10 rounded-full blur-[100px] animate-pulse">
+        </div>
+        <div class="absolute bottom-10 left-[-5%] w-96 h-96 bg-[#013220]/5 rounded-full blur-[120px]"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-20 items-center">
+
+                <div class="lg:w-2/5 space-y-8 reveal">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-[2px] bg-[#D4AF37]"></span>
+                        <span class="text-[#D4AF37] font-bold tracking-[0.4em] text-[10px] uppercase">The Kings
+                            Distinction</span>
+                    </div>
+                    <h2 class="font-serif text-5xl md:text-7xl font-black text-[#013220] leading-none">
+                        Unmatched <br> <span class="text-[#D4AF37]">Legacy.</span>
+                    </h2>
+                    <p class="text-black text-lg leading-relaxed italic font-serif">
+                        "At Kings Haven, we don't just serve food; we curate an experience that stays with you long
+                        after the last bite."
+                    </p>
+                    <div class="pt-4">
+                        <a href="#booking"
+                            class="group inline-flex items-center gap-3 text-[#013220] font-black tracking-widest text-xs uppercase border-b-2 border-[#D4AF37] pb-2 transition-all hover:gap-5">
+                            Explore Our Standards <i class="fas fa-chevron-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:w-3/5 grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+
+                    <div class="reveal group p-10 bg-[#013220] rounded-[2.5rem] shadow-2xl md:translate-y-12 transition-all duration-700 hover:scale-[1.02] border border-white/10"
+                        style="transition-delay: 0.2s;">
+                        <div
+                            class="w-16 h-16 bg-[#D4AF37] rounded-2xl flex items-center justify-center mb-8 rotate-3 group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-utensils text-[#013220] text-2xl"></i>
+                        </div>
+                        <h4 class="text-[#F5F5DC] font-serif text-2xl mb-4 tracking-tight">Master Chefs</h4>
+                        <p class="text-[#F5F5DC]/60 text-sm leading-relaxed font-light">
+                            Our master chefs bring 20+ years of global expertise, blending ancient Tandoor secrets with
+                            modern innovation.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-10 bg-white rounded-[2.5rem] shadow-xl transition-all duration-700 hover:scale-[1.02] border border-[#013220]/5"
+                        style="transition-delay: 0.4s;">
+                        <div
+                            class="w-16 h-16 bg-[#013220] rounded-2xl flex items-center justify-center mb-8 -rotate-3 group-hover:rotate-[-12deg] transition-transform">
+                            <i class="fas fa-gem text-[#D4AF37] text-2xl"></i>
+                        </div>
+                        <h4 class="text-[#013220] font-serif text-2xl mb-4 tracking-tight">Regal Ambiance</h4>
+                        <p class="text-[#013220] text-sm leading-relaxed font-light">
+                            A sophisticated setting designed for those who appreciate the finer things. Every corner is
+                            a masterpiece.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-10 bg-white rounded-[2.5rem] shadow-xl md:translate-y-12 transition-all duration-700 hover:scale-[1.02] border border-[#013220]/5"
+                        style="transition-delay: 0.6s;">
+                        <div
+                            class="w-16 h-16 bg-[#013220] rounded-2xl flex items-center justify-center mb-8 rotate-3 group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-leaf text-[#D4AF37] text-2xl"></i>
+                        </div>
+                        <h4 class="text-[#013220] font-serif text-2xl mb-4 tracking-tight">Organic Sourcing</h4>
+                        <p class="text-black text-sm leading-relaxed font-light">
+                            We source only the freshest organic ingredients daily, ensuring that every plate is as
+                            healthy as it is tasty.
+                        </p>
+                    </div>
+
+                    <div class="reveal group p-10 bg-[#013220] rounded-[2.5rem] shadow-2xl transition-all duration-700 hover:scale-[1.02] border border-white/10"
+                        style="transition-delay: 0.8s;">
+                        <div
+                            class="w-16 h-16 bg-[#D4AF37] rounded-2xl flex items-center justify-center mb-8 -rotate-3 group-hover:rotate-[-12deg] transition-transform">
+                            <i class="fas fa-concierge-bell text-[#013220] text-2xl"></i>
+                        </div>
+                        <h4 class="text-[#F5F5DC] font-serif text-2xl mb-4 tracking-tight">Elite Service</h4>
+                        <p class="text-[#F5F5DC]/60 text-sm leading-relaxed font-light">
+                            Experience hospitality that anticipates your needs. Our staff is trained to provide a
+                            seamless, royal service.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testimonials -->
+    <section id="testimonials" class="relative py-24 bg-[#013220] overflow-hidden">
+
+        <div class="absolute inset-0 opacity-20 pointer-events-none">
+            <div class="absolute top-20 left-[10%] w-2 h-2 bg-[#D4AF37] rounded-full animate-ping"></div>
+            <div class="absolute bottom-40 right-[15%] w-2 h-2 bg-[#D4AF37] rounded-full animate-ping"
+                style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-1 h-1 bg-white rounded-full animate-pulse"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-[#D4AF37] font-bold tracking-[0.5em] uppercase text-xs block">Guest Experiences</span>
+                <h2 class="font-serif text-5xl md:text-7xl font-black text-[#F5F5DC]">Voices of <span
+                        class="text-[#D4AF37]">Haven</span></h2>
+                <div class="h-1 w-24 bg-[#D4AF37] mx-auto rounded-full"></div>
+            </div>
+
+            <div class="swiper reviewSwiper pb-12">
+                <div class="swiper-wrapper">
+
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white/5 backdrop-blur-xl border border-[#D4AF37]/30 p-8 md:p-10 rounded-3xl h-full flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-500 group">
+                            <div>
+                                <div class="flex gap-1 text-[#D4AF37] mb-6">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <i class="fas fa-quote-left text-4xl text-[#D4AF37]/20 mb-4 block"></i>
+                                <p class="text-[#F5F5DC]/90 font-serif text-xl italic leading-relaxed mb-8">
+                                    "The rooftop ambiance is unmatched in Berhampur. Dining under the stars with their
+                                    authentic Korean dishes felt like a dream. Truly a regal experience!"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F5F5DC] flex items-center justify-center font-bold text-[#013220] text-xl">
+                                    A
+                                </div>
+                                <div>
+                                    <h4 class="text-[#F5F5DC] font-bold tracking-widest text-sm uppercase">Ananya Mishra
+                                    </h4>
+                                    <p class="text-[#D4AF37] text-xs">Local Guide</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white/5 backdrop-blur-xl border border-[#D4AF37]/30 p-8 md:p-10 rounded-3xl h-full flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-500">
+                            <div>
+                                <div class="flex gap-1 text-[#D4AF37] mb-6">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <i class="fas fa-quote-left text-4xl text-[#D4AF37]/20 mb-4 block"></i>
+                                <p class="text-[#F5F5DC]/90 font-serif text-xl italic leading-relaxed mb-8">
+                                    "Best Tandoori Platter I've ever had. The service was impeccable, and the staff made
+                                    us feel like royalty. Perfect for family gatherings."
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F5F5DC] flex items-center justify-center font-bold text-[#013220] text-xl">
+                                    R
+                                </div>
+                                <div>
+                                    <h4 class="text-[#F5F5DC] font-bold tracking-widest text-sm uppercase">Rajesh Kumar
+                                    </h4>
+                                    <p class="text-[#D4AF37] text-xs">Food Critic</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-slide h-auto">
+                        <div
+                            class="bg-white/5 backdrop-blur-xl border border-[#D4AF37]/30 p-8 md:p-10 rounded-3xl h-full flex flex-col justify-between hover:border-[#D4AF37] transition-all duration-500">
+                            <div>
+                                <div class="flex gap-1 text-[#D4AF37] mb-6">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                        class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <i class="fas fa-quote-left text-4xl text-[#D4AF37]/20 mb-4 block"></i>
+                                <p class="text-[#F5F5DC]/90 font-serif text-xl italic leading-relaxed mb-8">
+                                    "A hidden gem at Tata Benz Square. The fusion of Continental and Indian flavors is
+                                    mind-blowing. The city view from the top is the cherry on cake!"
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#F5F5DC] flex items-center justify-center font-bold text-[#013220] text-xl">
+                                    S
+                                </div>
+                                <div>
+                                    <h4 class="text-[#F5F5DC] font-bold tracking-widest text-sm uppercase">Sarah Jenkins
+                                    </h4>
+                                    <p class="text-[#D4AF37] text-xs">Traveler</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+ 
+
+    <footer class="relative bg-[#013220] pt-20 pb-10 overflow-hidden text-[#F5F5DC]">
+
+        <div
+            class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/oriental-tiles.png')]">
+        </div>
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+
+            <div
+                class="reveal bg-white/5 backdrop-blur-lg border border-[#D4AF37]/20 rounded-[2.5rem] p-8 md:p-12 mb-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif text-3xl md:text-4xl font-bold mb-2">Join The Royal <span
+                            class="text-[#D4AF37]">Circle</span></h3>
+                    <p class="text-[#F5F5DC]/60 italic">Subscribe to receive exclusive offers and event invites.</p>
+                </div>
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your Email Address"
+                        class="bg-white/10 border border-[#D4AF37]/30 rounded-full px-8 py-4 focus:outline-none focus:border-[#D4AF37] transition-all min-w-[300px]">
+                    <button
+                        class="bg-[#D4AF37] text-[#013220] font-black tracking-widest px-10 py-4 rounded-full hover:bg-[#F5F5DC] transition-all uppercase text-xs">Subscribe</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+                <div class="reveal space-y-6">
+                    <div class="flex items-center gap-3">
+                        <img src="images/logo.png" class="w-52 h-auto" alt="">
+                    </div>
+                    <p class="text-[#F5F5DC]/60 leading-relaxed italic">
+                        Berhampur's finest destination for a regal dining experience. Where every meal is a masterpiece
+                        and every guest is royalty.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-[#D4AF37]/30 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#013220] transition-all"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-[#D4AF37]/30 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#013220] transition-all"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-[#D4AF37]/30 flex items-center justify-center hover:bg-[#D4AF37] hover:text-[#013220] transition-all"><i
+                                class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="reveal space-y-6" style="transition-delay: 0.2s;">
+                    <h4 class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">Navigation</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="#home" class="hover:text-[#D4AF37] transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-[#D4AF37] transition-colors">Legacy</a></li>
+                        <li><a href="#dishes" class="hover:text-[#D4AF37] transition-colors">Visual Menu</a></li>
+                        <li><a href="#rooftop" class="hover:text-[#D4AF37] transition-colors">Sky Haven</a></li>
+                        <li><a href="#booking" class="hover:text-[#D4AF37] transition-colors">Reservation</a></li>
+                    </ul>
+                </div>
+
+                <div class="reveal space-y-6" style="transition-delay: 0.4s;">
+                    <h4 class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">Contact Us</h4>
+                    <div class="space-y-4 text-sm italic">
+                        <p class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-[#D4AF37] mt-1"></i>
+                            Tata Benz Square, <br> Berhampur, Odisha
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-[#D4AF37]"></i>
+                            +91 98765 43210
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-[#D4AF37]"></i>
+                            royalty@kingshaven.com
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal space-y-6" style="transition-delay: 0.6s;">
+                    <h4 class="text-[#D4AF37] font-bold uppercase tracking-widest text-sm">Opening Hours</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Mon - Fri</span>
+                            <span class="text-[#D4AF37]">11:00 AM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span>Sat - Sun</span>
+                            <span class="text-[#D4AF37]">11:00 AM - 12:00 AM</span>
+                        </div>
+                        <p class="text-[10px] text-[#F5F5DC]/40 uppercase mt-4 tracking-widest italic">
+                            * Kitchen closes 30 mins prior to closing.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+                class="border-t border-white/10 pt-10 text-center text-[10px] md:text-xs uppercase tracking-[0.3em] text-[#F5F5DC]/40">
+                <p>&copy; 2026 King's Haven Restaurant. All Rights Reserved. Crafted for Royalty.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
